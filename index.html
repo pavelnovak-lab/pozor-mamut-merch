@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
 </main>
 <footer><div class="wrap">Stránka jen zobrazuje data z kapelní tabulky, prodeje se zapisují tam: <a href="https://docs.google.com/spreadsheets/d/1luGyISeKhx0b-KkwSasC2di3emXQPOeEvi9Eqmzby8k/edit">Pozor Mamut – evidence triček</a> (zapisovat můžou jen členové kapely).</div></footer>
 <script>
-const SNAP={"prodeje": "Datum,Kdo,Kde,Akce / poznámka,Barva,Velikost,Kusů,Cena/ks,Celkem Kč,Kontrola,\r\n25.10.2026,Olda,Zkušebna,člen kapely,Bordó,L,1,zdarma,0 Kč,OK,\r\n25.10.2026,Pavel,Zkušebna,člen kapely,Bordó,M,1,zdarma,0 Kč,OK,\r\n25.10.2026,Koks,Zkušebna,člen kapely,Bordó,M,1,zdarma,0 Kč,OK,\r\n25.10.2026,Koks,Zkušebna,člen kapely,Bordó,XS,1,zdarma,0 Kč,OK,\r\n25.10.2026,Zenk,Zkušebna,člen kapely,Písková,2XL,1,zdarma,0 Kč,OK,\r\n22.10.2026,Fanoušek,Koncert,B-Fest Brno,Bordó,L,1,zdarma,0 Kč,OK,\r\n22.10.2026,Fanoušek,Koncert,B-Fest Brno,Bordó,XL,1,zdarma,0 Kč,OK,\r\n28.10.2026,Olda,Jinde,XIII. století,Bordó,3XL,1,250 Kč,250 Kč,OK,\r\n7.11.2026,Fanoušek,Koncert,Dělňák - ředitel Grafky,Bordó,L,1,250 Kč,250 Kč,OK,\r\n7.11.2026,Fanoušek,Koncert,Dělñák s Explozi játra,Bordó,XL,1,250 Kč,250 Kč,OK,\r\n14.11.2026,Zenk,Jinde,Míra Paulus,Písková,L,1,250 Kč,250 Kč,OK,\r\n14.11.2026,Zenk,Jinde,Ilča ,Písková,S,1,300 Kč,300 Kč,OK,\r\n14.11.2026,Zenk,Jinde,Murmur ,Bordó,2XL,1,300 Kč,300 Kč,OK,\r\n14.11.2026,Pavel,Jinde,Honza Srp,Bordó,L,1,300 Kč,300 Kč,OK,\r\n14.11.2026,Pavel,Jinde,Verča C.,Písková,M,1,300 Kč,300 Kč,OK,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,\r\n,,,,,,,,,,#96222B", "cis": "Barva,HSV katalog,HSV fotka,Velikost,Bordó ks,Písková ks,,Cena,Kč,,Kdo,,Kde,,Náklad,Kč vč. DPH\r\nBordó,H355 S77 V59 #96222B,H0 S67 V52 #852D2C,XS,1,3,,zdarma,0,,Olda,,Zkušebna,,\"Potisk textilu, Gentleman ART, faktura 260100159\",\"12 874,40 Kč\"\r\nPísková,H33 S60 V78 #C79250,H41 S38 V51 #837351,S,2,4,,250 Kč,250,,Zdeněk J.,,Koncert,,,\r\n,,,M,3,5,,300 Kč,300,,Zenk,,Jinde,,,\r\n,,,L,5,10,,350 Kč,350,,Koks,,,,,\r\n,,,XL,6,10,,250,250,,Ivka,,,,,\r\n,,,2XL,2,5,,300,300,,Pavel,,,,,\r\n,,,3XL,1,3,,350,350,,Fanoušek,,,,,\r\n,,,Celkem,20,40,,,,,,,,,,", "at": "16. 11. 2026 20:28"};
+const SNAP={"prodeje": "Datum,Kdo,Kde,Akce / poznámka,Barva,Velikost,Kusů,Cena/ks,Celkem Kč,Kontrola,,Zatím prodáno za\r\n25.10.2026,Olda,Zkušebna,člen kapely,Bordó,L,1,zdarma,0 Kč,OK,,2 250 Kč\r\n25.10.2026,Pavel,Zkušebna,člen kapely,Bordó,M,1,zdarma,0 Kč,OK,,\r\n25.10.2026,Koks,Zkušebna,člen kapely,Bordó,M,1,zdarma,0 Kč,OK,,\r\n25.10.2026,Koks,Zkušebna,člen kapely,Bordó,XS,1,zdarma,0 Kč,OK,,\r\n25.10.2026,Zenk,Zkušebna,člen kapely,Písková,2XL,1,zdarma,0 Kč,OK,,\r\n22.10.2026,Fanoušek,Koncert,B-Fest Brno,Bordó,L,1,zdarma,0 Kč,OK,,\r\n22.10.2026,Fanoušek,Koncert,B-Fest Brno,Bordó,XL,1,zdarma,0 Kč,OK,,\r\n28.10.2026,Olda,Jinde,XIII. století,Bordó,3XL,1,250 Kč,250 Kč,OK,,\r\n7.11.2026,Fanoušek,Koncert,Dělňák - ředitel Grafky,Bordó,L,1,250 Kč,250 Kč,OK,,\r\n7.11.2026,Fanoušek,Koncert,Dělñák s Explozi játra,Bordó,XL,1,250 Kč,250 Kč,OK,,\r\n14.11.2026,Zenk,Jinde,Míra Paulus,Písková,L,1,300 Kč,300 Kč,OK,,\r\n14.11.2026,Zenk,Jinde,Ilča ,Písková,S,1,300 Kč,300 Kč,OK,,\r\n14.11.2026,Zenk,Jinde,Murmur ,Bordó,2XL,1,300 Kč,300 Kč,OK,,\r\n14.11.2026,Pavel,Jinde,\"Honza Srp, zatím není, bude černé \",Bordó,L,1,zdarma,0 Kč,OK,,\r\n22.11.2026,Pavel,Zkušebna,Verča C.,Písková,M,1,300 Kč,300 Kč,OK,,\r\n22.11.2026,Ivka,Zkušebna,\"Ivka, nesedí cena v tabulce kapely\",Písková,L,1,300 Kč,300 Kč,OK,,\r\n22.11.2026,Ivka,Zkušebna,člen kapely,Písková,M,1,zdarma,0 Kč,OK,,\r\n22.11.2026,Zdeněk J.,Zkušebna,člen kapely,Písková,L,1,zdarma,0 Kč,OK,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,,\r\n,,,,,,,,,,#96222B,", "cis": "Barva,HSV katalog,HSV fotka,Velikost,Bordó ks,Písková ks,,Cena,Kč,,Kdo,,Kde,,Náklad,Kč vč. DPH\r\nBordó,H355 S77 V59 #96222B,H0 S67 V52 #852D2C,XS,1,3,,zdarma,0,,Olda,,Zkušebna,,\"Potisk textilu, Gentleman ART, faktura 260100159\",\"12 874,40 Kč\"\r\nPísková,H33 S60 V78 #C79250,H41 S38 V51 #837351,S,2,4,,250 Kč,250,,Zdeněk J.,,Koncert,,,\r\n,,,M,3,5,,300 Kč,300,,Zenk,,Jinde,,,\r\n,,,L,5,10,,350 Kč,350,,Koks,,,,,\r\n,,,XL,6,10,,250,250,,Ivka,,,,,\r\n,,,2XL,2,5,,300,300,,Pavel,,,,,\r\n,,,3XL,1,3,,350,350,,Fanoušek,,,,,\r\n,,,Celkem,20,40,,,,,,,,,,", "at": "27. 11. 2026 12:23"};
 const URLS={
   prodeje:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQzRSwUXKTANBKoWZ5YG86dD8_7eaOtI1VjoeZ4TXjN4V9vFhcapu8t_D4cA9kI3u8LIkIWI3ocrtbd/pub?gid=1064570466&single=true&output=csv",
   cis:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQzRSwUXKTANBKoWZ5YG86dD8_7eaOtI1VjoeZ4TXjN4V9vFhcapu8t_D4cA9kI3u8LIkIWI3ocrtbd/pub?gid=602081216&single=true&output=csv"
@@ -156,12 +156,15 @@ function dateKey(s){
   return m?+m[1]*10000+ +m[2]*100+ +m[3]:0;
 }
 function model(pText,cText){
-  const c=csv(cText).slice(1),p=csv(pText).slice(1);
-  const colors=c.filter(r=>r[0]).map(r=>({name:r[0],hex:(String(r[1]).match(/#[0-9a-fA-F]{6}/)||[null])[0]}));
-  const sizes=c.filter(r=>r[3]&&r[3]!=="Celkem").map(r=>({size:r[3],qty:[num(r[4]),num(r[5])]}));
-  const prices=Object.fromEntries(c.filter(r=>r[7]).map(r=>[r[7],num(r[8])]));
-  const who=c.filter(r=>r[10]).map(r=>r[10]),where=c.filter(r=>r[12]).map(r=>r[12]);
-  const cost=c.reduce((a,r)=>a+num(r[15]),0);
+  // Sloupce Číselníků hledám podle záhlaví, ne podle pozice: nová barva = nový sloupec „<Barva> ks“ za ostatními.
+  const all=csv(cText),h=all[0].map(s=>String(s).trim()),c=all.slice(1),p=csv(pText).slice(1);
+  const col=(name,dflt)=>{const i=h.indexOf(name);return i<0?dflt:i};
+  const iB=col("Barva",0),iH=col("HSV katalog",1),iV=col("Velikost",3),iC=col("Cena",7),iKdo=col("Kdo",10),iKde=col("Kde",12),iN=col("Kč vč. DPH",15);
+  const colors=c.filter(r=>r[iB]).map((r,k)=>({name:r[iB],hex:(String(r[iH]).match(/#[0-9a-fA-F]{6}/)||[null])[0],q:col(r[iB]+" ks",iV+1+k)}));
+  const sizes=c.filter(r=>r[iV]&&r[iV]!=="Celkem").map(r=>({size:r[iV],qty:colors.map(x=>num(r[x.q]))}));
+  const prices=Object.fromEntries(c.filter(r=>r[iC]).map(r=>[r[iC],num(r[iC+1])]));
+  const who=c.filter(r=>r[iKdo]).map(r=>r[iKdo]),where=c.filter(r=>r[iKde]).map(r=>r[iKde]);
+  const cost=c.reduce((a,r)=>a+num(r[iN]),0);
   const rows=p.filter(r=>r[4]&&r[5]&&num(r[6])>0).map(r=>{
     const q=num(r[6]),label=r[7];
     const unit=label in prices?prices[label]:null;
@@ -185,8 +188,10 @@ function mix(hex,to,w){
   return "#"+[0,1,2].map(i=>Math.round(ch(hex,i)*(1-w)+ch(to,i)*w).toString(16).padStart(2,"0")).join("");
 }
 const FALLBACK=["#96222B","#C79250"];
-const shades=m=>m.colors.map((c,i)=>{const hex=c.hex||FALLBACK[i%2];
-  return [{key:c.name+"|sold",label:c.name+" prodáno",fill:mix(hex,"#ffffff",.45)},{key:c.name+"|free",label:c.name+" zdarma",fill:mix(hex,"#000000",.28)}]}).flat();
+const dark=hex=>[0,1,2].reduce((a,i)=>a+parseInt(hex.substr(1+i*2,2),16),0)<150;
+// Tmavou barvu (černá) už ztmavit nejde a zesvětlená by splynula s šedou „bez ceny“: prodáno = barva sama, zdarma = světle šedá.
+const shades=m=>m.colors.map((c,i)=>{const hex=c.hex||FALLBACK[i%2],d=dark(hex);
+  return [{key:c.name+"|sold",label:c.name+" prodáno",fill:d?hex:mix(hex,"#ffffff",.45)},{key:c.name+"|free",label:c.name+" zdarma",fill:d?mix(hex,"#ffffff",.72):mix(hex,"#000000",.28)}]}).flat();
 function bars(list,m){
   const max=Math.max(1,...list.map(x=>x.sold+x.free+x.none));
   if(!list.length)return '<p class="lead">Zatím nic.</p>';
@@ -198,7 +203,7 @@ function bars(list,m){
 }
 function render(m){
   const sum=k=>m.rows.filter(r=>r.kind===k).reduce((a,r)=>a+r.q,0);
-  const total=m.sizes.reduce((a,s)=>a+s.qty[0]+s.qty[1],0);
+  const total=m.sizes.reduce((a,s)=>a+s.qty.reduce((x,y)=>x+y,0),0);
   const gone=m.rows.reduce((a,r)=>a+r.q,0),left=total-gone;
   const money=m.rows.reduce((a,r)=>a+r.money,0),missing=Math.max(0,m.cost-money);
   $("left").textContent=left;
@@ -213,6 +218,7 @@ function render(m){
     const cells=m.sizes.map(s=>{
       const out=m.rows.filter(r=>r.color===c.name&&r.size===s.size).reduce((a,r)=>a+r.q,0);
       const q=s.qty[i],rem=q-out;
+      if(!q&&!out)return '<div class="size" aria-hidden="true"></div>';
       const dots=Array.from({length:Math.max(q,0)},(_,k)=>`<div class="dot${k<rem?"":" out"}"></div>`).join("");
       return `<div class="size" title="${esc(c.name)} ${esc(s.size)}: zbývá ${rem} z ${q}"><div class="dots">${dots}</div><div class="sizelab"><b>${esc(s.size)}</b>${rem<=0?`<span class="soldout">${rem<0?"přečerpáno":"pryč"}</span>`:`${rem} ks`}</div></div>`;
     }).join("");
