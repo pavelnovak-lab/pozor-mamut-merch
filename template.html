@@ -25,6 +25,9 @@ header{background:var(--bordo);color:var(--print)}
 header :focus-visible{outline-color:var(--print)}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:28px;padding-bottom:28px}
 .hero img{width:100%;max-width:520px;display:block;margin:0 auto}
+.podstr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.podstr a{font:600 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--print);border:1.5px solid var(--print);border-radius:999px;padding:8px 14px;text-decoration:none}
+.podstr a[aria-current]{background:var(--print);color:var(--bordo)}
 h1{font:400 clamp(30px,5vw,44px)/1.05 var(--display);margin:0 0 14px;text-wrap:balance}
 .big{font:400 clamp(72px,13vw,120px)/.95 var(--display);font-variant-numeric:tabular-nums}
 .bigsub{font-weight:600;font-size:18px;margin:4px 0 16px}
@@ -90,6 +93,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
 <header><div class="wrap hero">
   <div><img id="logo" alt="Mamut s kytarou, bubnem a mikrofonem, nápis Pozor Mamut" src="__LOGO__"></div>
   <div>
+    <nav class="podstr" aria-label="Stránky"><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/">Koncerty</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/pisnicky.html">Písničky</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/distribuce.html">Vydávání</a><a href="./" aria-current="page">Trička</a></nav>
     <h1>Trička 2026</h1>
     <div class="big" id="left">–</div>
     <div class="bigsub" id="leftsub">Načítám stav skladu</div>
