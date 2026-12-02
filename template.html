@@ -12,9 +12,22 @@
 :root{
   color-scheme:light;
   --sand:#C79250; --bordo:#96222B; --print:#F2D096; --ink:#1B1716; --paper:#F4F1EB; --line:#D9D2C5; --muted:#6B635A; --none:#8C857B;
+  --track:#E6E0D5; --accent:#96222B;
   --display:"Saira Stencil One",Impact,"Arial Narrow",sans-serif;
   --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bordo:#6E1820; --ink:#F2D096; --paper:#171113; --line:#3A2E30; --muted:#BCA585; --none:#7A6A6B;
+  --track:#2A2023; --accent:#E26872;
+}
+:root:not([data-theme="light"]) .dot:not(.out),:root:not([data-theme="light"]) .chip{box-shadow:inset 0 0 0 1px rgb(242 208 150/.35)}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bordo:#6E1820; --ink:#F2D096; --paper:#171113; --line:#3A2E30; --muted:#BCA585; --none:#7A6A6B;
+  --track:#2A2023; --accent:#E26872;
+}
+:root[data-theme="dark"] .dot:not(.out),:root[data-theme="dark"] .chip{box-shadow:inset 0 0 0 1px rgb(242 208 150/.35)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body)}
@@ -51,8 +64,8 @@ h2{font:400 24px/1.15 var(--display);margin:0 0 12px}
 .kpi b{display:block;font:400 34px/1.1 var(--display);font-variant-numeric:tabular-nums}
 .kpi span{color:var(--muted);font-size:14px}
 .pay{margin-top:14px}
-.pay .track{height:14px;background:#E6E0D5;border-radius:2px;overflow:hidden}
-.pay .fill{height:100%;background:var(--bordo);min-width:3px}
+.pay .track{height:14px;background:var(--track);border-radius:2px;overflow:hidden}
+.pay .fill{height:100%;background:var(--accent);min-width:3px}
 .pay p{margin:6px 0 0;font-size:15px}
 .stock{display:grid;gap:26px}
 .rowhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
@@ -65,7 +78,7 @@ h2{font:400 24px/1.15 var(--display);margin:0 0 12px}
 .dot.out{background:transparent;box-shadow:inset 0 0 0 1.5px var(--none)}
 .sizelab{border-top:2px solid var(--ink);padding-top:4px;font-size:14px;line-height:1.3}
 .sizelab b{display:block;font-size:15px}
-.soldout{font-weight:600;color:var(--bordo)}
+.soldout{font-weight:600;color:var(--accent)}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
@@ -81,7 +94,7 @@ th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6p
 td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;background:var(--c)}
-.tag{display:inline-block;font-size:13px;font-weight:600;background:#F3DFA8;padding:0 6px;border-radius:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:#F3DFA8;color:#1B1716;padding:0 6px;border-radius:2px}
 footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color:var(--muted)}
 @media (max-width:720px){
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -166,7 +179,7 @@ function model(pText,cText){
   const all=csv(cText),h=all[0].map(s=>String(s).trim()),c=all.slice(1),p=csv(pText).slice(1);
   const col=(name,dflt)=>{const i=h.indexOf(name);return i<0?dflt:i};
   const iB=col("Barva",0),iH=col("HSV katalog",1),iV=col("Velikost",3),iC=col("Cena",7),iKdo=col("Kdo",10),iKde=col("Kde",12),iN=col("Kč vč. DPH",15);
-  const colors=c.filter(r=>r[iB]).map((r,k)=>({name:r[iB],hex:(String(r[iH]).match(/#[0-9a-fA-F]{6}/)||[null])[0],q:col(r[iB]+" ks",iV+1+k)}));
+  const colors=c.filter(r=>r[iB]).map((r,k)=>({name:r[iB],hex:naTmave((String(r[iH]).match(/#[0-9a-fA-F]{6}/)||[null])[0]),q:col(r[iB]+" ks",iV+1+k)}));
   const sizes=c.filter(r=>r[iV]&&r[iV]!=="Celkem").map(r=>({size:r[iV],qty:colors.map(x=>num(r[x.q]))}));
   const prices=Object.fromEntries(c.filter(r=>r[iC]).map(r=>[r[iC],num(r[iC+1])]));
   const who=c.filter(r=>r[iKdo]).map(r=>r[iKdo]),where=c.filter(r=>r[iKde]).map(r=>r[iKde]);
@@ -188,6 +201,11 @@ function tally(m,field,names){
   const list=[...t].map(([k,v])=>({k,...v}));
   if(other.sold+other.free+other.none)list.push({k:"nevyplněno",...other});
   return list.filter(x=>x.sold+x.free+x.none).sort((a,b)=>(b.sold+b.free+b.none)-(a.sold+a.free+a.none));
+}
+// tmavý motiv: černé tričko by splynulo s pozadím, kreslí se šedohnědě
+function naTmave(hex){
+  const t=document.documentElement.dataset.theme, tma=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  return tma&&hex&&[0,1,2].reduce((a,i)=>a+parseInt(hex.substr(1+i*2,2),16),0)<150?"#6B5D5F":hex;
 }
 function mix(hex,to,w){
   const ch=(h,i)=>parseInt(h.substr(1+i*2,2),16);
@@ -213,7 +231,7 @@ function render(m){
   const gone=m.rows.reduce((a,r)=>a+r.q,0),left=total-gone;
   const money=m.rows.reduce((a,r)=>a+r.money,0),missing=Math.max(0,m.cost-money);
   $("left").textContent=left;
-  $("leftsub").textContent=`${({100:"ze sta",200:"ze dvou set"})[total]||"z "+total} triček zbývá`;
+  $("leftsub").textContent=`z ${total} triček zbývá`;
   const none=sum("none");
   $("kpis").innerHTML=[[sum("sold"),"prodáno"],[sum("free"),"zdarma"],[none,"bez ceny"],[kc(money),"utrženo"]]
     .map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
