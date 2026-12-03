@@ -239,13 +239,15 @@ function bars(list,m){
     return `<div class="bar"><div>${esc(x.k)}</div><div class="t">${shades(m).map(s=>seg(x.seg[s.key]||0,s.fill,s.label)).join("")}${seg(x.none,"var(--none)","bez ceny")}</div><div class="v">${total} ks${x.money?` · ${Math.round(x.money)} Kč`:""}</div></div>`;
   }).join("");
 }
+// „ze“ před číslem, které se čte od s/z (sto, sedm, sedmnáct, sedmdesát, sedm set): ze 100, ze 7; jinak „z“
+const zeZ=n=>(n>=100&&n<200)||n===7||n===17||(n>=70&&n<80)||(n>=700&&n<800)?"ze":"z";
 function render(m){
   const sum=k=>m.rows.filter(r=>r.kind===k).reduce((a,r)=>a+r.q,0);
   const total=m.sizes.reduce((a,s)=>a+s.qty.reduce((x,y)=>x+y,0),0);
   const gone=m.rows.reduce((a,r)=>a+r.q,0),left=total-gone;
   const money=m.rows.reduce((a,r)=>a+r.money,0),missing=Math.max(0,m.cost-money);
   $("left").textContent=left;
-  $("leftsub").innerHTML=`z <b>${total}</b> triček zbývá`;
+  $("leftsub").innerHTML=`${zeZ(total)} <b>${total}</b> triček zbývá`;
   const none=sum("none");
   $("kpis").innerHTML=[[sum("sold"),"prodáno"],[sum("free"),"zdarma"],[none,"bez ceny"],[kc(money),"utrženo"]]
     .map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
