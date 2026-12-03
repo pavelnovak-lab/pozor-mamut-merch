@@ -150,6 +150,12 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
     <div class="key" id="zbyvakey"></div>
   </section>
   <section>
+    <h2>Prodalo se podle velikostí</h2>
+    <p class="lead" id="prodano-sub">Kolik triček se prodalo v každé velikosti, po barvách. Bez triček rozdaných zdarma.</p>
+    <div class="zgraf" id="prodano" role="img" aria-labelledby="prodano-sub"></div>
+    <div class="key" id="prodanokey"></div>
+  </section>
+  <section>
     <h2>Sklad</h2>
     <p class="lead">Každý čtvereček je jedno tričko.</p>
     <div class="stock" id="stock"></div>
@@ -204,7 +210,7 @@ function model(pText,cText){
   const all=csv(cText),h=all[0].map(s=>String(s).trim()),c=all.slice(1),p=csv(pText).slice(1);
   const col=(name,dflt)=>{const i=h.indexOf(name);return i<0?dflt:i};
   const iB=col("Barva",0),iH=col("HSV katalog",1),iV=col("Velikost",3),iC=col("Cena",7),iKdo=col("Kdo",10),iKde=col("Kde",12),iN=col("Kč vč. DPH",15);
-  const colors=c.filter(r=>r[iB]).map((r,k)=>({name:r[iB],hex:naTmave((String(r[iH]).match(/#[0-9a-fA-F]{6}/)||[null])[0]),q:col(r[iB]+" ks",iV+1+k)}));
+  const colors=c.filter(r=>r[iB]).map((r,k)=>({name:r[iB],raw:(String(r[iH]).match(/#[0-9a-fA-F]{6}/)||[null])[0],hex:naTmave((String(r[iH]).match(/#[0-9a-fA-F]{6}/)||[null])[0]),q:col(r[iB]+" ks",iV+1+k)}));
   const sizes=c.filter(r=>r[iV]&&r[iV]!=="Celkem").map(r=>({size:r[iV],qty:colors.map(x=>num(r[x.q]))}));
   const prices=Object.fromEntries(c.filter(r=>r[iC]).map(r=>[r[iC],num(r[iC+1])]));
   const who=c.filter(r=>r[iKdo]).map(r=>r[iKdo]),where=c.filter(r=>r[iKde]).map(r=>r[iKde]);
@@ -253,7 +259,16 @@ function bars(list,m){
 // „ze“ před číslem, které se čte od s/z (sto, sedm, sedmnáct, sedmdesát, sedm set): ze 100, ze 7; jinak „z“
 const zeZ=n=>(n>=100&&n<200)||n===7||n===17||(n>=70&&n<80)||(n>=700&&n<800)?"ze":"z";
 let POSLEDNI=null;
-addEventListener("mamut-motiv",()=>POSLEDNI&&render(POSLEDNI));
+addEventListener("mamut-motiv",()=>{if(!POSLEDNI)return;POSLEDNI.colors.forEach(c=>c.hex=naTmave(c.raw));render(POSLEDNI)});
+function sloupce(m,id,data,slovo){
+  const mx=Math.max(1,...data.map(d=>d.rem.reduce((a,b)=>a+b,0)));
+  const el=$(id);el.parentElement.style.setProperty("--zn",data.length);
+  el.innerHTML=data.map(d=>{const t=d.rem.reduce((a,b)=>a+b,0),tip=`${d.size}: ${slovo} ${t} ks (`+m.colors.map((c,i)=>`${c.name} ${d.rem[i]}`).join(", ")+")";
+    return `<div class="zcol" tabindex="0" title="${esc(tip)}" aria-label="${esc(tip)}"><span class="zn">${t}</span><div class="zstack" style="height:${t/mx*170}px">${m.colors.map((c,i)=>d.rem[i]?`<i style="flex:${d.rem[i]};background:${c.hex||FALLBACK[i%2]}"></i>`:"").join("")}</div></div>`;}).join("");
+  el.nextElementSibling?.classList.contains("zsize")&&el.nextElementSibling.remove();
+  el.insertAdjacentHTML("afterend",`<div class="zsize" aria-hidden="true">${data.map(d=>`<span>${esc(d.size)}</span>`).join("")}</div>`);
+  $(id+"key").innerHTML=m.colors.map((c,i)=>`<span><i style="background:${c.hex||FALLBACK[i%2]}"></i>${esc(c.name)}</span>`).join("");
+}
 function render(m){POSLEDNI=m;
   const sum=k=>m.rows.filter(r=>r.kind===k).reduce((a,r)=>a+r.q,0);
   const total=m.sizes.reduce((a,s)=>a+s.qty.reduce((x,y)=>x+y,0),0);
@@ -266,15 +281,11 @@ function render(m){POSLEDNI=m;
     .map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
   const pct=m.cost?Math.min(100,money/m.cost*100):0;
   $("pay").innerHTML=`<div class="track"><div class="fill" style="width:${pct}%"></div></div><p>${missing?`Do zaplacení faktury za trička a potisk (${kc(m.cost)}) chybí <strong>${kc(missing)}</strong>.`:`Faktura za trička a potisk je zaplacená, navíc je <strong>${kc(money-m.cost)}</strong>.`}</p>`;
-  // skládaný graf: zbývající kusy po velikostech, segmenty po barvách (barva = skutečná barva trička)
+  // skládané grafy po velikostech, segmenty po barvách (barva = skutečná barva trička)
   const zb=m.sizes.map(s=>({size:s.size,rem:m.colors.map((c,i)=>Math.max(0,s.qty[i]-m.rows.filter(r=>r.color===c.name&&r.size===s.size).reduce((a,r)=>a+r.q,0)))}));
-  const zmax=Math.max(1,...zb.map(d=>d.rem.reduce((a,b)=>a+b,0)));
-  document.getElementById("zbyva").parentElement.style.setProperty("--zn",zb.length);
-  $("zbyva").innerHTML=zb.map(d=>{const t=d.rem.reduce((a,b)=>a+b,0),tip=`${d.size}: zbývá ${t} ks (`+m.colors.map((c,i)=>`${c.name} ${d.rem[i]}`).join(", ")+")";
-    return `<div class="zcol" tabindex="0" title="${esc(tip)}" aria-label="${esc(tip)}"><span class="zn">${t}</span><div class="zstack" style="height:${t/zmax*170}px">${m.colors.map((c,i)=>d.rem[i]?`<i style="flex:${d.rem[i]};background:${c.hex||FALLBACK[i%2]}"></i>`:"").join("")}</div></div>`;}).join("");
-  document.querySelector(".zsize")?.remove();
-  $("zbyva").insertAdjacentHTML("afterend",`<div class="zsize" aria-hidden="true">${zb.map(d=>`<span>${esc(d.size)}</span>`).join("")}</div>`);
-  $("zbyvakey").innerHTML=m.colors.map((c,i)=>`<span><i style="background:${c.hex||FALLBACK[i%2]}"></i>${esc(c.name)}</span>`).join("");
+  const pr=m.sizes.map(s=>({size:s.size,rem:m.colors.map(c=>m.rows.filter(r=>r.kind==="sold"&&r.color===c.name&&r.size===s.size).reduce((a,r)=>a+r.q,0))}));
+  sloupce(m,"zbyva",zb,"zbývá");
+  sloupce(m,"prodano",pr,"prodáno");
   $("stock").innerHTML=m.colors.map((c,i)=>{
     const col=c.hex||"var(--sand)";
     const cells=m.sizes.map(s=>{
