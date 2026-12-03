@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var m=localStorage.getItem("mamut-motiv");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 <title>Pozor Mamut trička</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +54,15 @@ h1{font:400 clamp(44px,8vw,84px)/1.12 "Anton",Impact,sans-serif;margin:0;padding
 .podstr a{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--print);border:1.5px solid var(--print);border-radius:999px;padding:8px 14px;text-decoration:none}
 .podstr a:hover{background:rgb(242 208 150/.18)}
 .podstr a[aria-current]{background:var(--print);color:var(--bordo)}
+/* přepínač světlého a tmavého motivu (volba v localStorage „mamut-motiv“, společná pro koncerty i trička) */
+.motiv{display:inline-flex;align-items:center;justify-content:center;width:34px;height:31px;padding:0;border:1.5px solid var(--print);border-radius:999px;background:transparent;color:var(--print);cursor:pointer}
+.motiv:hover{background:color-mix(in srgb,var(--print) 18%,transparent)}
+.motiv:focus-visible{outline:2px solid var(--print);outline-offset:2px}
+.motiv svg{width:16px;height:16px;fill:currentColor}
+.motiv .slunce{display:none}
+:root[data-theme="dark"] .motiv .slunce{display:block}:root[data-theme="dark"] .motiv .mesic{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .motiv .slunce{display:block}:root:not([data-theme="light"]) .motiv .mesic{display:none}}
+
 header .actions{margin-top:14px;gap:12px}
 header .btn{padding:8px 12px;font-size:13px}
 .stamp{font-size:13px;opacity:.85}
@@ -123,7 +133,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
     <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
     <h1>Trička 2026</h1>
     <p class="lede"><b id="left">–</b> <span id="leftsub">Načítám stav skladu</span></p>
-    <nav class="podstr" aria-label="Stránky"><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/">Koncerty</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/pisnicky.html">Písničky</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/distribuce.html">Vydávání</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/penize.html">Peníze</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/poslechy.html">Poslechy</a><a href="./" aria-current="page">Trička</a></nav>
+    <nav class="podstr" aria-label="Stránky"><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/">Koncerty</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/pisnicky.html">Písničky</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/distribuce.html">Vydávání</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/penize.html">Peníze</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/poslechy.html">Poslechy</a><a href="./" aria-current="page">Trička</a><button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></nav>
     <div class="actions"><button class="btn ghost" id="reload" type="button">Načíst znovu</button><span class="stamp" id="stamp"></span></div>
   </div>
 </div></header>
@@ -242,7 +252,9 @@ function bars(list,m){
 }
 // „ze“ před číslem, které se čte od s/z (sto, sedm, sedmnáct, sedmdesát, sedm set): ze 100, ze 7; jinak „z“
 const zeZ=n=>(n>=100&&n<200)||n===7||n===17||(n>=70&&n<80)||(n>=700&&n<800)?"ze":"z";
-function render(m){
+let POSLEDNI=null;
+addEventListener("mamut-motiv",()=>POSLEDNI&&render(POSLEDNI));
+function render(m){POSLEDNI=m;
   const sum=k=>m.rows.filter(r=>r.kind===k).reduce((a,r)=>a+r.q,0);
   const total=m.sizes.reduce((a,s)=>a+s.qty.reduce((x,y)=>x+y,0),0);
   const gone=m.rows.reduce((a,r)=>a+r.q,0),left=total-gone;
@@ -313,6 +325,14 @@ $("reload").addEventListener("click",load);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 setInterval(()=>{if(!document.hidden)load()},REFRESH_MS);
 load();
+</script>
+<script>
+document.querySelectorAll(".motiv").forEach(b=>b.addEventListener("click",()=>{
+  const sys=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  const nov=(document.documentElement.dataset.theme||sys)==="dark"?"light":"dark";
+  try{nov===sys?localStorage.removeItem("mamut-motiv"):localStorage.setItem("mamut-motiv",nov)}catch(e){}
+  document.documentElement.dataset.theme=nov;dispatchEvent(new Event("mamut-motiv"));
+}));
 </script>
 </body>
 </html>
