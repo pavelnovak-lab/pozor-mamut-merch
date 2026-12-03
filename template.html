@@ -48,7 +48,7 @@ header.band .hero{flex:0 1 640px;min-width:0}
 .eyebrow{font:500 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 6px}
 h1{font:400 clamp(44px,8vw,84px)/1.12 "Anton",Impact,sans-serif;margin:0;padding-top:.08em;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
 .lede{margin:12px 0 0;max-width:60ch;font-size:17px}
-.lede b{font:400 34px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums;margin-right:4px;vertical-align:-3px}
+.lede b{font:400 34px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums;margin-inline:2px;vertical-align:-3px}
 .podstr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .podstr a{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--print);border:1.5px solid var(--print);border-radius:999px;padding:8px 14px;text-decoration:none}
 .podstr a:hover{background:rgb(242 208 150/.18)}
@@ -245,7 +245,7 @@ function render(m){
   const gone=m.rows.reduce((a,r)=>a+r.q,0),left=total-gone;
   const money=m.rows.reduce((a,r)=>a+r.money,0),missing=Math.max(0,m.cost-money);
   $("left").textContent=left;
-  $("leftsub").textContent=`z ${total} triček zbývá`;
+  $("leftsub").innerHTML=`z <b>${total}</b> triček zbývá`;
   const none=sum("none");
   $("kpis").innerHTML=[[sum("sold"),"prodáno"],[sum("free"),"zdarma"],[none,"bez ceny"],[kc(money),"utrženo"]]
     .map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
