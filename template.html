@@ -77,6 +77,7 @@ header.band .hero{flex:0 1 640px;min-width:0}
 h1{font:400 clamp(44px,8vw,84px)/1.12 "Anton",Impact,sans-serif;margin:0;padding-top:.08em;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
 .lede{margin:12px 0 0;max-width:60ch;font-size:17px}
 .lede b{font:400 34px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums;margin-inline:2px;vertical-align:-3px}
+.prep{display:inline-flex;gap:8px;align-items:center;font-size:14px;margin:0 0 12px;cursor:pointer}
 .podstr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .podstr a{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--print);border:1.5px solid var(--print);border-radius:999px;padding:8px 14px;text-decoration:none}
 .podstr a:hover{background:rgb(242 208 150/.18)}
@@ -160,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
     <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
     <h1>Trička 2026</h1>
     <p class="lede"><b id="left">–</b> <span id="leftsub">Načítám stav skladu</span></p>
-    <nav class="podstr" aria-label="Stránky"><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/">Koncerty</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/pisnicky.html">Písničky</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/distribuce.html">Vydávání</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/penize.html">Peníze</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/poslechy.html">Poslechy</a><a href="./" aria-current="page">Trička</a><button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></nav>
+    <nav class="podstr" aria-label="Stránky"><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/">Koncerty</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/pisnicky.html">Písničky</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/distribuce.html">Vydávání</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/penize.html">Peníze</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/zkusebna.html">Zkušebna</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-koncerty/poslechy.html">Poslechy</a><a href="./" aria-current="page">Trička</a><button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></nav>
     <div class="actions"><button class="btn ghost" id="reload" type="button">Načíst znovu</button><span class="stamp" id="stamp"></span></div>
   </div>
 </div></header>
@@ -178,7 +179,8 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
   </section>
   <section>
     <h2>Prodalo se podle velikostí</h2>
-    <p class="lead" id="prodano-sub">Kolik triček se prodalo v každé velikosti, po barvách. Bez triček rozdaných zdarma.</p>
+    <p class="lead" id="prodano-sub">Kolik triček se prodalo v každé velikosti, po barvách.</p>
+    <label class="prep"><input type="checkbox" id="szdarma" checked> i trička rozdaná zdarma</label>
     <div class="zgraf" id="prodano" role="img" aria-labelledby="prodano-sub"></div>
     <div class="key" id="prodanokey"></div>
   </section>
@@ -288,14 +290,17 @@ const zeZ=n=>(n>=100&&n<200)||n===7||n===17||(n>=70&&n<80)||(n>=700&&n<800)?"ze"
 let POSLEDNI=null;
 addEventListener("mamut-motiv",()=>{if(!POSLEDNI)return;POSLEDNI.colors.forEach(c=>c.hex=naTmave(c.raw));render(POSLEDNI)});
 function sloupce(m,id,data,slovo){
-  const mx=Math.max(1,...data.map(d=>d.rem.reduce((a,b)=>a+b,0)));
+  const segy=d=>d.seg||m.colors.map((c,i)=>({n:d.rem[i],fill:c.hex||FALLBACK[i%2],l:c.name}));
+  const mx=Math.max(1,...data.map(d=>segy(d).reduce((a,x)=>a+x.n,0)));
   const el=$(id);el.parentElement.style.setProperty("--zn",data.length);
-  el.innerHTML=data.map(d=>{const t=d.rem.reduce((a,b)=>a+b,0),tip=`${d.size}: ${slovo} ${t} ks (`+m.colors.map((c,i)=>`${c.name} ${d.rem[i]}`).join(", ")+")";
-    return `<div class="zcol" tabindex="0" title="${esc(tip)}" aria-label="${esc(tip)}"><span class="zn">${t}</span><div class="zstack" style="height:${t/mx*170}px">${m.colors.map((c,i)=>d.rem[i]?`<i style="flex:${d.rem[i]};background:${c.hex||FALLBACK[i%2]}"></i>`:"").join("")}</div></div>`;}).join("");
+  el.innerHTML=data.map(d=>{const sg=segy(d),t=sg.reduce((a,x)=>a+x.n,0),tip=`${d.size}: ${slovo} ${t} ks (`+sg.map(x=>`${x.l} ${x.n}`).join(", ")+")";
+    return `<div class="zcol" tabindex="0" title="${esc(tip)}" aria-label="${esc(tip)}"><span class="zn">${t}</span><div class="zstack" style="height:${t/mx*170}px">${sg.map(x=>x.n?`<i style="flex:${x.n};background:${x.fill}"></i>`:"").join("")}</div></div>`;}).join("");
   el.nextElementSibling?.classList.contains("zsize")&&el.nextElementSibling.remove();
   el.insertAdjacentHTML("afterend",`<div class="zsize" aria-hidden="true">${data.map(d=>`<span>${esc(d.size)}</span>`).join("")}</div>`);
-  $(id+"key").innerHTML=m.colors.map((c,i)=>`<span><i style="background:${c.hex||FALLBACK[i%2]}"></i>${esc(c.name)}</span>`).join("");
+  const klic=data[0]?.seg?segy(data[0]).map(x=>[x.l,x.fill]):m.colors.map((c,i)=>[c.name,c.hex||FALLBACK[i%2]]);
+  $(id+"key").innerHTML=klic.map(([l,f])=>`<span><i style="background:${f}"></i>${esc(l)}</span>`).join("");
 }
+document.addEventListener("change",e=>{if(e.target.id==="szdarma"&&POSLEDNI)render(POSLEDNI)});
 function render(m){POSLEDNI=m;
   const sum=k=>m.rows.filter(r=>r.kind===k).reduce((a,r)=>a+r.q,0);
   const total=m.sizes.reduce((a,s)=>a+s.qty.reduce((x,y)=>x+y,0),0);
@@ -310,9 +315,12 @@ function render(m){POSLEDNI=m;
   $("pay").innerHTML=`<div class="track"><div class="fill" style="width:${pct}%"></div></div><p>${missing?`Do zaplacení faktury za trička a potisk (${kc(m.cost)}) chybí <strong>${kc(missing)}</strong>.`:`Faktura za trička a potisk je zaplacená, navíc je <strong>${kc(money-m.cost)}</strong>.`}</p>`;
   // skládané grafy po velikostech, segmenty po barvách (barva = skutečná barva trička)
   const zb=m.sizes.map(s=>({size:s.size,rem:m.colors.map((c,i)=>Math.max(0,s.qty[i]-m.rows.filter(r=>r.color===c.name&&r.size===s.size).reduce((a,r)=>a+r.q,0)))}));
-  const pr=m.sizes.map(s=>({size:s.size,rem:m.colors.map(c=>m.rows.filter(r=>r.kind==="sold"&&r.color===c.name&&r.size===s.size).reduce((a,r)=>a+r.q,0))}));
+  // prodáno (barva trička) a volitelně rozdáno zdarma (odstín jako v grafu „Kdo prodal“)
+  const zd=$("szdarma").checked,sh=shades(m),ks=(k,c,s)=>m.rows.filter(r=>r.kind===k&&r.color===c.name&&r.size===s.size).reduce((a,r)=>a+r.q,0);
+  const pr=m.sizes.map(s=>({size:s.size,seg:m.colors.flatMap((c,i)=>[{n:ks("sold",c,s),fill:c.hex||FALLBACK[i%2],l:c.name+(zd?" prodáno":"")}].concat(zd?[{n:ks("free",c,s),fill:sh.find(x=>x.key===c.name+"|free").fill,l:c.name+" zdarma"}]:[]))}));
   sloupce(m,"zbyva",zb,"zbývá");
-  sloupce(m,"prodano",pr,"prodáno");
+  sloupce(m,"prodano",pr,zd?"prodáno a rozdáno":"prodáno");
+  $("prodano-sub").textContent=zd?"Kolik triček odešlo v každé velikosti, po barvách: prodaná a rozdaná zdarma (rozlišená odstínem, viz legenda).":"Kolik triček se prodalo v každé velikosti, po barvách. Bez triček rozdaných zdarma.";
   $("stock").innerHTML=m.colors.map((c,i)=>{
     const col=c.hex||"var(--sand)";
     const cells=m.sizes.map(s=>{
